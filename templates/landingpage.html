@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ChildReady</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            body{
+                font-family: "segoe UI", Arial, sans-serif;
+                background-color: #f5f5f5;
+                color: black;
+                margin: 0;
+                line-height: 1.6;
+            }
+            .topbar{
+                position: sticky;
+                top: 0;
+                z-index:10;
+                background-color: white;
+                border-bottom: 1px solid white;
+                padding: 14px 28px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .logo{
+                font-size: 24px;
+                font-weight:800;
+                color: blue;
+                text-decoration: none;
+            }
+            .logo span{
+                color: green;
+            }
+            .nav a{
+                color:black;
+                text-decoration: none;
+                margin-left: 22px;
+                font-weight: 600;
+            }
+            .nav .nav-button{
+                background: green;
+                color: white;
+                padding:10px 18px; border-radius:999px;
+            }
+            .page{
+                max-width:1120px;
+                margin:auto;
+                padding:28px 20px 60px;
+            }
+            .footer{
+                border-top:1px solid white;
+                padding: 28px;
+                text-align: center;
+                color: grey;
+                background: white;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="topbar">
+            <a class="logo" href="/">Child<Span>Ready</Span></a> 
+            <button class="menu-toggle" onclick="toggleMenu()">Menu</button>
+            <div class = "nav" id = "menu">
+                <a class="hide" href="/#Features"> Features</a>
+                <a class="hide" href="/#hom"> How it works</a>
+                <a href="/pricing"> Pricing</a>
+                <a href="/login/parent"> Log in</a>
+                <a class = "nav-button" href = "/register/admin">Start free</a>
+
+            </div>
+        </div>
+        <div class = "page">
+            {% block content %}{% endblock %}
+        </div>
+        <div class="footer">
+            <b> ChildReady</b> - Safe, fast and organised School pickup.<br>
+            Built for schools, parents ans staff.
+        </div>
+        <script>
+
+        </script>
+    </body>
+</html>
