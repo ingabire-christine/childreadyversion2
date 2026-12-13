@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChildReady - Hello World</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1.5rem; color: #1a1a1a; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 2rem; }
+    .status { color: #1a7f37; font-weight: 600; }
+    .record { font-size: 1.5rem; margin: 1rem 0; }
+    code { background: #f3f3f3; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    .muted { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ChildReady - Hello World</h1>
+    <p>Database status: <span class="status">{{ db_status }}</span></p>
+    <p>Records from table <code>messages</code>:</p>
+    {% for m in messages %}
+      <p class="record">#{{ m.id }} - {{ m.content }}</p>
+    {% else %}
+      <p>No records found.</p>
+    {% endfor %}
+    <p class="muted">Connectivity check: <a href="/health">/health</a> returns JSON with the database status and record count.</p>
+  </div>
+</body>
+</html>
