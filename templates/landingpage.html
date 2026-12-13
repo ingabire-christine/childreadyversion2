@@ -4,56 +4,90 @@
         <title>ChildReady</title>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <style>
+            :root {
+                --green: #0e7a3d; --green-dark: #0a5c2e; --mint: #e7f6ec; --ink: #14231a; --grey: #5b6b60; --line: #dce8df;
+                --amber: #f5a623; --red: #c0392b; --white: #ffffff;
+}
+            * { box-sizing: border-box; }
             body{
-                font-family: "segoe UI", Arial, sans-serif;
-                background-color: #f5f5f5;
-                color: black;
-                margin: 0;
-                line-height: 1.6;
+                font-family: "segoe UI", Arial, sans-serif; background-color: #f5f5f5;
+                color: black; margin: 0; line-height: 1.6;
             }
             .topbar{
-                position: sticky;
-                top: 0;
-                z-index:10;
-                background-color: white;
-                border-bottom: 1px solid white;
-                padding: 14px 28px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
+                position: sticky; top: 0; z-index:10; background-color: white; border-bottom: 1px solid white; padding: 14px 28px;
+                display: flex; justify-content: space-between; align-items: center;
             }
             .logo{
-                font-size: 24px;
-                font-weight:800;
-                color: blue;
-                text-decoration: none;
+                font-size: 24px; font-weight:800; color: blue; text-decoration: none;
             }
             .logo span{
                 color: green;
             }
             .nav a{
-                color:black;
-                text-decoration: none;
-                margin-left: 22px;
-                font-weight: 600;
+                color:black; text-decoration: none; margin-left: 22px; font-weight: 600;
             }
             .nav .nav-button{
-                background: green;
-                color: white;
-                padding:10px 18px; border-radius:999px;
+                background: green; color: white; padding:10px 18px; border-radius:999px;
             }
             .page{
-                max-width:1120px;
-                margin:auto;
-                padding:28px 20px 60px;
+                max-width:1120px; margin:auto; padding:28px 20px 60px;
             }
             .footer{
-                border-top:1px solid white;
-                padding: 28px;
-                text-align: center;
-                color: grey;
-                background: white;
+                border-top:1px solid white; padding: 28px; text-align: center; color: grey; background: white;
             }
+            .hero{
+                display: grid; grid-template-columns:auto 1fr; gap: 40px; align-items: center; padding: 48px 0 36px; background: white;
+            }
+            .badge {
+                display: inline-block; background: var(--mint); color: var(--green-dark);
+                font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px;
+            }
+            .hero h1 {
+                 font-size: 52px; line-height: 1.08; margin: 18px 0; 
+            }
+            .hero h1 span { color: var(--green); }
+            .hero p { font-size: 18px; color: var(--grey); }
+            .hero-buttons { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+            .trust { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+            .trust b { font-size: 24px; display: block; }
+            .trust span { color: var(--grey); font-size: 14px; }
+
+           .preview {
+                 background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 24px;
+                box-shadow: 0 24px 50px rgba(14,122,61,0.14);
+            }
+            .preview-head {
+                 display: flex; justify-content: space-between; align-items: center;
+                 border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 6px;
+            }
+            .section { padding: 44px 0 8px; }
+            .section h2 { font-size: 34px; margin-bottom: 8px; }
+            .section .lead { color: var(--grey); font-size: 17px; max-width: 680px; }
+            .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+            .feature, .card, .price-card {
+                background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+            }
+            .feature .icon {
+                width: 48px; height: 48px; border-radius: 14px; background: var(--mint); color: var(--green-dark);
+                display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;
+            }
+            .feature p, .price-card p { color: var(--grey); }
+            .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 26px; }
+            .step b { color: var(--green); font-size: 30px; }
+            .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+            button, .button {
+                 display: inline-block; background: var(--green); color: var(--white); text-align: center; text-decoration: none;
+                  padding: 13px 22px; border: none; border-radius: 999px; cursor: pointer; font-size: 16px; font-weight: 700;
+            }
+           .quote {
+               background: var(--green-dark); color: var(--white); border-radius: 22px; padding: 36px; margin-top: 44px; font-size: 21px;
+            }
+           .quote small { display: block; margin-top: 14px; opacity: 0.85; font-size: 15px; }
+           .price-card.popular { border: 2px solid var(--green); box-shadow: 0 18px 40px rgba(14,122,61,0.15); }
+           .price { font-size: 36px; font-weight: 800; color: var(--ink); }
+           .price small { font-size: 15px; color: var(--grey); }
+
+
 
         </style>
     </head>
@@ -70,6 +104,114 @@
 
             </div>
         </div>
+        <div class="hero">
+            <div>
+                <span class="badge"> For schools in Rwanda and beyond</span>
+                <h1> Safe school pickup, <span>without chaos</span></h1>
+                <p>
+                    Parents and schools should join an easy to us platform that makes school pickup safe,
+                    fast and organised. Inform the school of your arrival. Generate QR codes for child collection and identification.
+                    Scan and verify parents securely. Keep track of pickups in real-time. Offer interfamily pickup options. 
+                </p>
+                <div class="hero-buttons">
+                    <a class="button" href="/register/admin">Start free</a>
+                    <a class="button work" href="#how"> See how it works</a>
+                </div>
+                <div class="trust">
+                    <div>
+                        <b>10-30 min</b> <span>Parents save 10-30 minutes at the gate</span>
+                    </div>
+                    <div>
+                        <b>QR codes check</b><span>every single handover</span>
+                    </div>
+                    <div>
+                        <b>1 queue</b><span>live tracking</span>
+                    </div>
+                </div>
+            </div>
+            <div class="preview">
+                <div class="preview-head">
+                    <b>.....</b>
+                </div>
+            </div>
+
+        </div>
+        <div class="section" id="features">
+            <h2> Everything a school needs for safe dismissal time</h2>
+            <p class="lead"> One simple system for the admin office, gate staff and parents</p>
+            <div class="grid">
+                <div class="feature">
+                    <div class="icon">L</div>
+                    <h3> Live pickup queue</h3>
+                    <p> Staff see parents arriving in real time and prepare students before the gate gats crowded</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">Q</div>
+                    <h3>QR verified handover</h3>
+                    <p> A unique QR code is generated for every pickup on the parent's phone. It must match the with the staff's QR code 
+                        before the child is released.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">U</div>
+                    <h3> Unified family codes</h3>
+                    <p> Parents can create a single code for their all their children to simplify the pickup process.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">C</div>
+                    <h3> Carpool PIN</h3>
+                    <p> Running late? Send one time PIN to a trusted parent to collect your child.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">S</div>
+                    <h3> School announcements</h3>
+                    <p> The school can send messages informing parents of any changes or updates regarding school schedule or pickup</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">D</div>
+                    <h3> Daily and monthly reports</h3>
+                    <p> Pickup totals, handover history and average waiting time, ready for management.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="how">
+             <h2>How it works</h2>
+            <div class="steps">
+                <div class="step"><b>1</b><h3>School registers</h3><p>The school adds students and staff by paste, CSV or Excel.</p></div>
+                <div class="step"><b>2</b><h3>Families join</h3><p>Parents and staff register with their unique codes.</p></div>
+                <div class="step"><b>3</b><h3>Parent arrives</h3><p>One tap joins the queue. Staff bring the child out.</p></div>
+                <div class="step"><b>4</b><h3>QR handover</h3><p>Staff verify the code, release the child, and it is logged.</p></div>
+            </div>
+        </div>
+        <div class="section">
+    <h2>Choose your login</h2>
+    <div class="role-grid">
+        <div class="feature">
+            <h3>Parents</h3>
+            <p>Join the queue, show your QR code, arrange carpool pickup.</p>
+            <a class="button full" href="/login/parent">Login as a Parent</a>
+            <p class="small"><a href="/register/parent">New parent? Register here</a></p>
+        </div>
+        <div class="feature">
+            <h3>Staff</h3>
+            <p>See the live queue and verify every handover at the gate.</p>
+            <a class="button full" href="/login/staff">Login as Staff</a>
+            <p class="small"><a href="/register/staff">New staff? Register here</a></p>
+        </div>
+        <div class="feature">
+            <h3>Administration</h3>
+            <p>Manage students, staff, announcements and reports.</p>
+            <a class="button full" href="/login/admin">Login as Admin</a>
+            <p class="small"><a href="/register/admin">New school? Register here</a></p>
+        </div>
+    </div>
+</div>
+
+<div class="quote">
+    "Dismissal used to mean searching for children in a crowd.
+    Now the queue tells us who is here, and the QR code proves
+    the right adult took the right child."
+    <small>- What ChildReady is built to make every school say</small>
+</div>
         <div class = "page">
             {% block content %}{% endblock %}
         </div>
